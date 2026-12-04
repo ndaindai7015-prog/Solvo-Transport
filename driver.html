@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvo - Driver | Nairobi • Global</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial}
+body{background:#0f0f0f}
+.top{position:fixed;top:0;left:0;right:0;z-index:10;background:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.logo{font-weight:900;font-size:20px}.logo span{color:#00C853}
+.switch{width:48px;height:26px;background:#ddd;border-radius:20px;position:relative;cursor:pointer}.switch.on{background:#00C853}.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:#fff;border-radius:50%}.switch.on:after{left:25px}
+.map{height:42vh;background:#d8e8d0;position:relative;margin-top:56px;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49%,#fff 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#fff 50%,transparent 51%);background-size:60px 60px;opacity:.6}
+.car{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);font-size:36px}
+.card{background:#fff;border-radius:20px 20px 0 0;padding:16px;min-height:58vh}
+.stats{display:flex;gap:10px;margin:14px 0}.stat{flex:1;background:#f7f7f7;border-radius:12px;padding:12px;text-align:center}.stat b{font-size:17px;display:block}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#00C853;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:12px}
+.btn.black{background:#111}.btn.grey{background:#eee;color:#333}
+.request{display:none;background:#111;color:#fff;border-radius:16px;padding:16px;margin-top:14px}
+.request .row{display:flex;justify-content:space-between;margin:6px 0}.price{font-size:24px;font-weight:900;color:#00C853}
+.timer{height:6px;background:#333;border-radius:10px;overflow:hidden;margin-top:10px}.timer div{height:100%;background:#00C853;width:100%}
+.trip{display:none;background:#f7f7f7;border-radius:14px;padding:14px;margin-top:14px}
+select{padding:8px;border-radius:10px;border:1px solid #eee;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">SOLVO<span> Driver</span></div><div style="display:flex;gap:8px;align-items:center"><select id="city" onchange="changeCity()"><option>Nairobi</option><option>Mombasa</option><option>Kisumu</option><option>Trondheim</option><option>Oslo</option><option>London</option><option>Dubai</option></select><span id="onlineText" style="font-weight:800;font-size:13px">OFFLINE</span><div class="switch" id="switch" onclick="toggleOnline()"></div></div></div>
+<div class="map"><div class="car">🚗</div><div style="position:absolute;bottom:10px;left:12px;background:#fff;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700">📍 <span id="mapCity">Nairobi</span> • HQ Nairobi, Kenya</div><div id="statusBadge" style="position:absolute;top:10px;right:12px;background:#fff;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700">⚫ Offline</div></div>
+<div class="card">
+<div style="display:flex;justify-content:space-between"><div><b style="font-size:18px">Asrar Ahmed</b><br><small>⭐ 4.92 • Toyota Corolla • KDL 123A</small></div><span style="background:#e8fff0;color:#00a344;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700">Nairobi</span></div>
+<div class="stats"><div class="stat"><b id="earn">KSh 0</b><small>Today Earnings</small></div><div class="stat"><b id="trips">0</b><small>Trips</small></div><div class="stat"><b>4.92 ★</b><small>Rating</small></div></div>
+<h2 id="mainTitle">You are Offline</h2><p style="font-size:13px;color:#666;line-height:1.5" id="mainText">Go ONLINE to receive requests in Nairobi. Like Bolt, you see pickup, destination, price before you accept. Payment: M-Pesa / Card / Cash.</p>
+<div class="request" id="requestBox"><div style="display:flex;justify-content:space-between"><b>🔔 NEW RIDE REQUEST</b><span>⏳ <span id="count">15</span>s</span></div><div class="timer"><div id="timerBar"></div></div><div class="row" style="margin-top:10px"><span>👤 Rider</span><b>Kamran K. • 4.85 ★</b></div><div class="row"><span>📍 Pickup</span><b id="reqPickup">Westlands, Nairobi</b></div><div class="row"><span>🏁 Destination</span><b id="reqDest">JKIA Airport</b></div><div class="row"><span>📏 Distance</span><b>18 km • 28 min</b></div><div class="row"><span>💰 You Earn</span><span class="price" id="reqPrice">KSh 1,680</span></div><div style="display:flex;gap:10px;margin-top:10px"><button class="btn grey" style="flex:1" onclick="decline()">Decline</button><button class="btn" style="flex:2;margin-top:0" onclick="accept()">✅ ACCEPT</button></div></div>
+<div class="trip" id="tripBox"><b id="tripTitle">🚗 Driving to Pickup...</b><p style="font-size:13px;color:#666;margin:8px 0" id="tripDetail">Pickup: Westlands • Rider: Kamran • 📞 Call</p><button class="btn" id="tripBtn" onclick="nextTripStep()">Arrived at Pickup</button><button class="btn black" onclick="cancelTrip()">Cancel Trip</button></div>
+<button class="btn black" onclick="toggleOnline()" id="goBtn">Go Online</button>
+<p style="font-size:11px;color:#aaa;text-align:center;margin-top:10px">Solvo Transport Systems • HQ Nairobi, Kenya • Global App • Driver v2</p>
+</div>
+<script>
+let isOnline=false,timerInt,count=15,step=0,earnings=0,trips=0;
+function changeCity(){let c=document.getElementById('city').value;document.getElementById('mapCity').innerText=c;let m={Nairobi:['Westlands, Nairobi','JKIA Airport','KSh 1,680'],Mombasa:['Nyali, Mombasa','Moi Airport','KSh 1,250'],Kisumu:['Kisumu CBD','Kisumu Airport','KSh 850'],Trondheim:['Heimdal','Trondheim S','KSh 1,350'],Oslo:['Oslo S','Gardermoen','KSh 7,200'],London:['Westminster','Heathrow','KSh 8,500'],Dubai:['Downtown Dubai','Dubai Airport','KSh 4,200']};let d=m[c];document.getElementById('reqPickup').innerText=d[0];document.getElementById('reqDest').innerText=d[1];document.getElementById('reqPrice').innerText=d[2];}
+function toggleOnline(){isOnline=!isOnline;document.getElementById('switch').classList.toggle('on',isOnline);document.getElementById('onlineText').innerText=isOnline?'ONLINE':'OFFLINE';document.getElementById('statusBadge').innerText=isOnline?'🟢 Online - Waiting':'⚫ Offline';document.getElementById('mainTitle').innerText=isOnline?'You are Online 🟢':'You are Offline';document.getElementById('mainText').innerText=isOnline?'Waiting for requests in '+document.getElementById('city').value+'...':'Go ONLINE to receive requests.';document.getElementById('goBtn').innerText=isOnline?'Go Offline':'Go Online';if(isOnline)setTimeout(showRequest,2500);else hideRequest();}
+function showRequest(){if(!isOnline)return;document.getElementById('requestBox').style.display='block';count=15;document.getElementById('count').innerText=count;clearInterval(timerInt);timerInt=setInterval(()=>{count--;document.getElementById('count').innerText=count;document.getElementById('timerBar').style.width=(count/15*100)+'%';if(count<=0){clearInterval(timerInt);decline();}},1000);}
+function hideRequest(){document.getElementById('requestBox').style.display='none';clearInterval(timerInt);}
+function decline(){hideRequest();document.getElementById('mainText').innerText='You declined. Waiting for next request...';setTimeout(showRequest,4000);}
+function accept(){hideRequest();step=0;document.getElementById('tripBox').style.display='block';document.getElementById('mainTitle').innerText='Trip Active - Kamran';document.getElementById('tripTitle').innerText='🚗 Driving to Pickup...';document.getElementById('tripDetail').innerText='Pickup: '+document.getElementById('reqPickup').innerText;document.getElementById('tripBtn').innerText='Arrived at Pickup';}
+function nextTripStep(){step++;if(step==1){document.getElementById('tripTitle').innerText='👤 Rider Picked Up';document.getElementById('tripDetail').innerText='Destination: '+document.getElementById('reqDest').innerText;document.getElementById('tripBtn').innerText='Driving to Destination →';}else if(step==2){document.getElementById('tripTitle').innerText='🏁 Arriving at Destination';document.getElementById('tripDetail').innerText='Fare: '+document.getElementById('reqPrice').innerText;document.getElementById('tripBtn').innerText='Complete Trip • Collect '+document.getElementById('reqPrice').innerText;}else if(step==3){let amt=parseInt(document.getElementById('reqPrice').innerText.replace(/[^0-9]/g,''));earnings+=amt;trips++;document.getElementById('earn').innerText='KSh '+earnings.toLocaleString('en-KE');document.getElementById('trips').innerText=trips;document.getElementById('tripBox').style.display='none';document.getElementById('mainTitle').innerText='Trip Completed ✅';document.getElementById('mainText').innerText='You earned '+document.getElementById('reqPrice').innerText+'. Rider rated 5 stars. Waiting for next request...';setTimeout(showRequest,3000);}}
+function cancelTrip(){document.getElementById('tripBox').style.display='none';document.getElementById('mainTitle').innerText='Trip Cancelled';setTimeout(showRequest,3000);}
+</script>
+</body>
+</html>

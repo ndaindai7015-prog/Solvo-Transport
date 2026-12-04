@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solvo - All in One | Nairobi • Global</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,Arial}
+body{background:#0f0f0f;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100dvh;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{background:#111;color:#fff;padding:18px 20px 22px;border-radius:0 0 24px 24px}
+.logo{font-size:26px;font-weight:900}.logo span{color:#00C853}.top p{opacity:.7;font-size:12px;margin-top:6px}
+.body{padding:18px;flex:1;overflow-y:auto}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;background:#00C853;color:#fff;font-size:16px;font-weight:800;cursor:pointer;margin-top:14px}
+.btn.black{background:#111}.btn.grey{background:#eee;color:#333}
+input,select{width:100%;padding:14px;border:2px solid #eee;border-radius:14px;font-size:15px;outline:none;margin-bottom:10px}
+.otp{display:flex;gap:10px;justify-content:center;margin:14px 0}.otp input{width:54px;height:54px;text-align:center;font-size:24px;font-weight:900}
+.hidden{display:none}.role{display:flex;gap:10px}.role div{flex:1;border:2px solid #eee;border-radius:14px;padding:12px;text-align:center;cursor:pointer}.role div.active{border-color:#00C853;background:#f0fff4}
+.ride{border:2px solid #eee;border-radius:14px;padding:10px;margin:8px 0;display:flex;justify-content:space-between;cursor:pointer}.ride.active{border-color:#00C853;background:#f0fff4}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top"><div class="logo">SOLVO<span>.</span></div><p>HQ Nairobi, Kenya 🇰🇪 • Global App 🌍 • <span id="topRole">Login</span></p></div>
+<div class="body">
+
+<!-- LOGIN -->
+<div id="screen-login">
+<h2>Welcome to Solvo 👋</h2><p style="font-size:13px;color:#666;margin:8px 0 14px">Login / Signup — Nairobi • Global</p>
+<div class="role"><div class="active" id="rRider" onclick="setRole('Rider')">🚕<br><b>Rider</b></div><div id="rDriver" onclick="setRole('Driver')">🚗<br><b>Driver</b></div></div>
+<input id="name" placeholder="Full Name - e.g. Asrar Ahmed">
+<input id="phone" placeholder="Phone - e.g. 712 345 678" inputmode="numeric">
+<select id="city"><option>Nairobi, Kenya</option><option>Mombasa, Kenya</option><option>Trondheim, Norway</option><option>Oslo, Norway</option><option>London, UK</option><option>Dubai, UAE</option></select>
+<button class="btn" onclick="showOTP()">Send OTP →</button>
+<div id="otpBox" class="hidden">
+<p style="text-align:center;font-size:13px">Enter OTP — Demo code: <b>1234</b></p>
+<div class="otp"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div>
+<button class="btn" onclick="verify()">Verify & Open App →</button>
+</div>
+</div>
+
+<!-- RIDER -->
+<div id="screen-rider" class="hidden">
+<h2>Where to? 📍</h2><p style="font-size:13px;color:#666" id="riderWelcome">Karibu, Asrar!</p>
+<input value="Westlands, Nairobi"><input value="JKIA Airport, Nairobi">
+<div class="ride active" onclick="sel(this)"><span>🚕 Solvo Go</span><b>KSh 1,680</b></div>
+<div class="ride" onclick="sel(this)"><span>🚙 Solvo XL</span><b>KSh 2,230</b></div>
+<div class="ride" onclick="sel(this)"><span>✨ Comfort</span><b>KSh 2,690</b></div>
+<select><option>📱 M-Pesa</option><option>💳 Card</option><option>💵 Cash</option></select>
+<button class="btn" onclick="requestRide()">Request Solvo Go</button>
+<p id="riderStatus" style="text-align:center;font-weight:800;color:#00C853;margin-top:12px"></p>
+<div id="driverInfo" class="hidden" style="background:#f7f7f7;padding:12px;border-radius:14px;margin-top:10px"><b>Asrar A. • 4.92 ★</b><br><small>Toyota Corolla • KDL 123A • Arriving in 3 min</small></div>
+<button class="btn black" onclick="logout()">Logout</button>
+</div>
+
+<!-- DRIVER -->
+<div id="screen-driver" class="hidden">
+<h2>You are Online 🟢</h2><p style="font-size:13px;color:#666" id="driverWelcome">Asrar Ahmed • KDL 123A</p>
+<div style="background:#f7f7f7;padding:12px;border-radius:14px;margin-top:12px"><b>Today Earnings: <span id="earn">KSh 0</span></b><br><small>Trips: <span id="trips">0</span> • Rating 4.92 ★</small></div>
+<div style="background:#111;color:#fff;padding:14px;border-radius:14px;margin-top:12px"><b>🔔 NEW REQUEST</b><br><br>📍 Westlands → 🏁 JKIA Airport<br>💰 <span style="color:#00C853;font-size:20px;font-weight:900">KSh 1,680</span><br><button class="btn" onclick="accept()">✅ ACCEPT</button></div>
+<p id="driverStatus" style="text-align:center;font-weight:800;color:#00C853;margin-top:10px"></p>
+<button class="btn black" onclick="logout()">Logout</button>
+</div>
+
+</div>
+</div>
+<script>
+let role='Rider';
+function setRole(r){role=r;document.getElementById('rRider').classList.toggle('active',r=='Rider');document.getElementById('rDriver').classList.toggle('active',r=='Driver');}
+function showOTP(){document.getElementById('otpBox').classList.remove('hidden');}
+function verify(){
+  let code=[...document.querySelectorAll('.otp input')].map(i=>i.value).join('');
+  if(code!=='1234'){alert('Demo code is 1234');return;}
+  let name=document.getElementById('name').value||'Asrar Ahmed';
+  document.getElementById('topRole').innerText=role+' • '+document.getElementById('city').value;
+  document.getElementById('screen-login').classList.add('hidden');
+  if(role=='Rider'){document.getElementById('screen-rider').classList.remove('hidden');document.getElementById('riderWelcome').innerText='Karibu, '+name.split(' ')[0]+'! • '+document.getElementById('city').value;}
+  else{document.getElementById('screen-driver').classList.remove('hidden');document.getElementById('driverWelcome').innerText=name+' • KDL 123A • '+document.getElementById('city').value;}
+}
+function sel(el){document.querySelectorAll('.ride').forEach(r=>r.classList.remove('active'));el.classList.add('active');}
+function requestRide(){document.getElementById('riderStatus').innerText='🔍 Finding driver...';setTimeout(()=>{document.getElementById('riderStatus').innerText='✅ Driver found! Asrar is on his way';document.getElementById('driverInfo').classList.remove('hidden');},2000);}
+function accept(){document.getElementById('driverStatus').innerText='✅ Trip Accepted! Driving to pickup...';let e=parseInt(document.getElementById('earn').innerText.replace(/[^0-9]/g,''))||0;e+=1680;document.getElementById('earn').innerText='KSh '+e.toLocaleString();document.getElementById('trips').innerText=parseInt(document.getElementById('trips').innerText)+1;}
+function logout(){location.reload();}
+</script>
+</body>
+</html>
