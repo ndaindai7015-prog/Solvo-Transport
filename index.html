@@ -1,18 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solvo - HQ Nairobi</title>
-<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial}body{background:#f6f6f6;padding:20px}.wrap{max-width:420px;margin:0 auto;text-align:center}h1{font-size:38px;margin:20px 0 4px}h1 span{color:#00C853}.card{background:#fff;border-radius:18px;padding:16px;margin:14px 0;text-align:left}.btn{display:block;background:#00C853;color:#fff;text-decoration:none;padding:16px;border-radius:14px;font-weight:800;text-align:center;margin-top:12px}.btn.black{background:#111}.btn.grey{background:#eee;color:#111}.small{font-size:12px;color:#888}</style>
-</head>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SOLVO - Prestige Rides</title>
+<style>
+*{box-sizing:border-box;font-family:Inter,system-ui,sans-serif}
+body{margin:0;background:#F7F5F0;color:#1A1A1A}
+.top{background:#0B3D2E;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px}.logo span{color:#FFC72C}
+.badge{background:#FFC72C;color:#0B3D2E;padding:6px 12px;border-radius:20px;font-weight:800;font-size:12px}
+.hero{padding:22px 18px;text-align:center}
+.hero h1{font-size:32px;line-height:1.1;margin:10px 0}.hero p{color:#666}
+.hero img{width:100%;max-width:420px;border-radius:24px;border:3px solid #FFC72C}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 18px 18px}
+.card{background:#fff;border-radius:20px;padding:16px;box-shadow:0 8px 20px rgba(0,0,0,.06);text-align:center}
+.card img{width:100%;border-radius:14px;height:140px;object-fit:cover}
+.btn{display:block;background:#0B3D2E;color:#fff;padding:12px;border-radius:12px;text-decoration:none;font-weight:800}
+.btn.gold{background:#FFC72C;color:#0B3D2E}
+.chat{position:fixed;bottom:16px;right:16px;background:#0B3D2E;color:#fff;padding:12px 16px;border-radius:50px;font-weight:800;cursor:pointer}
+#chatBox{display:none;position:fixed;bottom:70px;right:16px;width:300px;max-width:calc(100vw - 32px);background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.25);overflow:hidden;z-index:99}
+#chatBox header{background:#0B3D2E;color:#fff;padding:12px;display:flex;gap:10px;align-items:center}
+#msgs{height:200px;overflow:auto;padding:12px;font-size:13px}
+.msg{background:#F7F5F0;padding:8px 10px;border-radius:12px;margin-bottom:8px}
+.msg.me{background:#FFC72C;text-align:right}
+#chatBox footer{display:flex;padding:8px;gap:6px}
+#chatBox input{flex:1;padding:10px;border:1px solid #ddd;border-radius:10px}
+#chatBox button{background:#0B3D2E;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:800}
+</style></head>
 <body>
-<div class="wrap">
-<h1>SOLVO<span>.</span></h1>
-<p>HQ Nairobi, Kenya 🇰🇪 • Global 🌍</p>
-<div class="card"><b>👤 Welcome, Joyce!</b><p class="small">+254 712 345 678 • Westlands, Nairobi</p><a class="btn" href="rider.html">🚕 Open Rider App</a><a class="btn black" href="driver.html">🚗 Open Driver App</a><a class="btn grey" href="login.html">🔐 Login / Switch User</a></div>
-<div class="card"><b>👑 Solvo HQ Admin</b><p class="small">For Nairobi HQ Staff Only</p><a class="btn black" href="admin.html">Open Admin Dashboard →</a></div>
-<p class="small">M-Pesa • Card • Cash • Solvo Transport Systems</p>
+<div class="top"><div class="logo">SOLVO<span>.</span></div><div class="badge">PRESTIGE • NAIROBI</div></div>
+<div class="hero"><h1>Prestige Rides.<br>Emerald Class.</h1><p>Welcome, Joyce! M-Pesa • Card • Cash • 24/7 Support</p><img src="rider.png"></div>
+<div class="grid">
+<div class="card"><img src="rider.png"><h3>Rider App</h3><p>Book in 10 seconds</p><a class="btn" href="rider.html">Open Rider App →</a></div>
+<div class="card"><img src="driver.png"><h3>Driver App</h3><p>Earn KSh 4,500 / day</p><a class="btn gold" href="driver.html">Open Driver App →</a></div>
+<div class="card"><img src="support.png"><h3>Admin</h3><p>Live Chat ACTIVE</p><a class="btn" href="admin.html">Open Admin →</a></div>
+<div class="card" style="background:#0B3D2E;color:#fff"><h3 style="color:#FFC72C">SOLVO GOLD</h3><p style="color:#fff">Priority drivers, clean cars, no surge</p><a class="btn gold" href="rider.html">Try Gold →</a></div>
 </div>
-</body>
-</html>
+<div class="chat" onclick="document.getElementById('chatBox').style.display='block'">🟢 Chat Support • ACTIVE</div>
+<div id="chatBox"><header><img src="support.png" style="width:36px;height:36px;border-radius:50%;object-fit:cover"><div><b>Solvo Support</b><br><small>🟢 Active • Replies instantly</small></div><span style="margin-left:auto;cursor:pointer" onclick="document.getElementById('chatBox').style.display='none'">✕</span></header><div id="msgs"><div class="msg">Hi Joyce 👋 Welcome to Solvo Prestige. How can I help?</div></div><footer><input id="inp" placeholder="Type a message..."><button onclick="send()">Send</button></footer></div>
+<script>function send(){let i=document.getElementById('inp');if(!i.value)return;let m=document.getElementById('msgs');m.innerHTML+='<div class="msg me">'+i.value+'</div>';let t=i.value.toLowerCase();i.value='';m.scrollTop=9999;setTimeout(()=>{let r='Thanks! Our prestige team is on it. A Gold driver will be assigned shortly ✨';if(t.includes('price')||t.includes('cost'))r='Westlands → CBD is KSh 450 in Gold. No surge, fixed price.';if(t.includes('driver'))r='We have 12 Gold drivers online near you.';if(t.includes('refund')||t.includes('mpesa'))r='M-Pesa refunds take 2 mins. Share your transaction code.';m.innerHTML+='<div class="msg">🟢 <b>Solvo Support:</b> '+r+'</div>';m.scrollTop=9999;},800)}</script>
+</body></html>
